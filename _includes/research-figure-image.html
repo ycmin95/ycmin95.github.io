@@ -1,0 +1,11 @@
+{% assign figure_base = include.base | relative_url -%}
+{% if include.mobile_width -%}
+<picture>
+  <source media="(max-width: 600px)" srcset="{{ figure_base }}-mobile-inline.webp"
+    data-zoom-src="{{ figure_base }}-mobile.webp" width="{{ include.mobile_width }}" height="{{ include.mobile_height }}">
+{% endif -%}
+<img src="{{ figure_base }}-inline.webp" data-zoom-src="{{ figure_base }}.webp"
+  width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+{% if include.mobile_width -%}
+</picture>
+{% endif -%}

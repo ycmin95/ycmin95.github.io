@@ -126,7 +126,7 @@ research_sections:
 
 <figure class="research-figure" data-figure-title="INFACT benchmark construction and evaluation" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/infact-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the INFACT framework">
-    <img src="{{ '/images/posts/multimodal-post-training-self-improving-agents/infact-framework.webp' | relative_url }}" width="2600" height="1463" alt="INFACT collects video QA, instructional, and synthetic video data, filters for factuality and faithfulness, and evaluates clean inputs, visual degradation, evidence corruption, and temporal intervention." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/multimodal-post-training-self-improving-agents/infact-framework" width=1240 height=698 alt="INFACT collects video QA, instructional, and synthetic video data, filters for factuality and faithfulness, and evaluates clean inputs, visual degradation, evidence corruption, and temporal intervention." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/infact-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -193,7 +193,7 @@ On factuality questions, InternVL3-8B retains 76.7% of its initially correct ans
 
 <figure class="research-figure" data-figure-title="ACT visual and semantic context integration" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/act-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the ACT framework">
-    <img src="{{ '/images/posts/multimodal-post-training-self-improving-agents/act-framework.webp' | relative_url }}" width="2600" height="1425" alt="ACT combines dynamic visual attention head selection and amplification with probability-weighted queries from parallel textual contexts, integrating visual exploration and semantic aggregation during generation." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/multimodal-post-training-self-improving-agents/act-framework" width=1240 height=680 alt="ACT combines dynamic visual attention head selection and amplification with probability-weighted queries from parallel textual contexts, integrating visual exploration and semantic aggregation during generation." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/act-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -263,7 +263,7 @@ VCE alone raises POPE accuracy from 85.2% to 88.0%. Adding SCA keeps that accura
 
 <figure class="research-figure" data-figure-title="SCAPO local factual rewards and policy optimization" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/scapo-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the SCAPO framework">
-    <img src="{{ '/images/posts/multimodal-post-training-self-improving-agents/scapo-framework.webp' | relative_url }}" width="2600" height="1107" alt="SCAPO checks object claims against DOPA, gives each subsentence a local reward, and updates only its corresponding token advantages. A separate inference path uses a generated grounded description as context for answering a question." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/multimodal-post-training-self-improving-agents/scapo-framework" width=1240 height=528 alt="SCAPO checks object claims against DOPA, gives each subsentence a local reward, and updates only its corresponding token advantages. A separate inference path uses a generated grounded description as context for answering a question." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/scapo-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -332,7 +332,7 @@ With the same DOPA labels, whole-response penalties pull GRPO (69.9%) and DAPO (
 
 <figure class="research-figure" data-figure-title="V-Gym skill and data co-evolution" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/vgym-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the V-Gym framework">
-    <img src="{{ '/images/posts/multimodal-post-training-self-improving-agents/vgym-framework.webp' | relative_url }}" width="2600" height="1230" alt="V-Gym collects tool-assisted trajectories, proposes and validates changes to global and specific skills, and uses trajectory bottlenecks to generate checked practice data for later skill refinement." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/multimodal-post-training-self-improving-agents/vgym-framework" width=1240 height=587 alt="V-Gym collects tool-assisted trajectories, proposes and validates changes to global and specific skills, and uses trajectory bottlenecks to generate checked practice data for later skill refinement." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/vgym-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -401,7 +401,7 @@ In our opening minibar example, the first question asks about the color of the f
 
 <figure class="research-figure" data-figure-title="ReViMem memory recall and revision" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/revimem-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the ReViMem framework">
-    <img src="{{ '/images/posts/multimodal-post-training-self-improving-agents/revimem-framework.webp' | relative_url }}" width="2600" height="1734" alt="ReViMem shares grounded video memory between a Video Investigator and a Memory Manager. The Investigator retrieves observations and reviews relevant video evidence, while the Manager checks conflicting observations against original and new frames before revising memory for the next question." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/multimodal-post-training-self-improving-agents/revimem-framework" width=1240 height=827 alt="ReViMem shares grounded video memory between a Video Investigator and a Memory Manager. The Investigator retrieves observations and reviews relevant video evidence, while the Manager checks conflicting observations against original and new frames before revising memory for the next question." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/multimodal-post-training-self-improving-agents/revimem-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>

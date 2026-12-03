@@ -131,7 +131,7 @@ Our [companion article on sign language translation]({{ '/blog/scalable-sign-lan
 
 <figure class="research-figure" data-figure-title="ViSL dual-stream framework" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/sign-language-interaction-and-generation/visl-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the ViSL framework">
-    <img src="{{ '/images/posts/sign-language-interaction-and-generation/visl-framework.webp' | relative_url }}" width="2600" height="1227" alt="ViSL aligns a primary stream of direct 2D keypoints with a lifting stream of projected 3D poses using cross-view, cross-stream, and class-proxy contrastive objectives. Inference retains the primary stream." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/sign-language-interaction-and-generation/visl-framework" width=1240 height=585 alt="ViSL aligns a primary stream of direct 2D keypoints with a lifting stream of projected 3D poses using cross-view, cross-stream, and class-proxy contrastive objectives. Inference retains the primary stream." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/sign-language-interaction-and-generation/visl-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -173,7 +173,7 @@ ViSL reaches 67.14% top-1 accuracy on the side-view test, **21.61 percentage poi
 
 <figure class="research-figure" data-figure-title="EASL controllable image generation" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/sign-language-interaction-and-generation/easl-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the EASL generation pipeline">
-    <img src="{{ '/images/posts/sign-language-interaction-and-generation/easl-framework.webp' | relative_url }}" width="2600" height="1156" alt="EASL combines projected pose conditions with prompts for signer appearance, illumination, style and background, producing sign images under varied visual conditions." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/sign-language-interaction-and-generation/easl-framework" width=1240 height=551 alt="EASL combines projected pose conditions with prompts for signer appearance, illumination, style and background, producing sign images under varied visual conditions." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/sign-language-interaction-and-generation/easl-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -217,7 +217,7 @@ Keyframes yield higher recognition accuracy at all five budgets. With just 60,00
 
 <figure class="research-figure" data-figure-title="LexSign data construction" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/sign-language-interaction-and-generation/lexsign-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the LexSign data construction framework">
-    <img src="{{ '/images/posts/sign-language-interaction-and-generation/lexsign-framework.webp' | relative_url }}" width="2600" height="1106" alt="LexSign combines dictionary descriptions checked by people with descriptions generated from multiple video instances and summarized by a language model." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/sign-language-interaction-and-generation/lexsign-framework" width=1240 height=527 alt="LexSign combines dictionary descriptions checked by people with descriptions generated from multiple video instances and summarized by a language model." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/sign-language-interaction-and-generation/lexsign-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -355,7 +355,7 @@ Aligning whole descriptions with clips raises per-instance top-1 accuracy from 5
 
 <figure class="research-figure" data-figure-title="SignTorial training and inference" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/sign-language-interaction-and-generation/signtorial-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the SignTorial framework">
-    <img src="{{ '/images/posts/sign-language-interaction-and-generation/signtorial-framework.webp' | relative_url }}" width="2600" height="1405" alt="SignTorial combines a semantically aligned motion autoencoder, a teacher with structured text, a summary-only student trained through distillation, and iterative flow-based motion generation." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/sign-language-interaction-and-generation/signtorial-framework" width=1240 height=670 alt="SignTorial combines a semantically aligned motion autoencoder, a teacher with structured text, a summary-only student trained through distillation, and iterative flow-based motion generation." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/sign-language-interaction-and-generation/signtorial-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>

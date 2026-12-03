@@ -170,7 +170,7 @@ Pre-training on raw RGB video took approximately **two weeks on 64 A100 GPUs** i
 
 <figure class="research-figure" data-figure-title="CoSign framework" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/scalable-sign-language-translation/cosign-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the CoSign framework">
-    <img src="{{ '/images/posts/scalable-sign-language-translation/cosign-framework.webp' | relative_url }}" width="2600" height="1073" alt="CoSign separates body, hand, mouth, and face keypoints into group-specific graph convolutions, then applies complementary feature masks and consistency regularization around a temporal recognition module." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/scalable-sign-language-translation/cosign-framework" width=1240 height=512 alt="CoSign separates body, hand, mouth, and face keypoints into group-specific graph convolutions, then applies complementary feature masks and consistency regularization around a temporal recognition module." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/scalable-sign-language-translation/cosign-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -232,7 +232,7 @@ A translation conveys what someone signed, but can follow a different word order
 
 <figure class="research-figure" data-figure-title="VAP framework" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/scalable-sign-language-translation/vap-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the VAP framework">
-    <img src="{{ '/images/posts/scalable-sign-language-translation/vap-framework.webp' | relative_url }}" width="2600" height="1248" alt="VAP matches visual and text tokens in both directions, trains with a contrastive alignment loss, and uses a shallow translation module for auxiliary sentence supervision." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/scalable-sign-language-translation/vap-framework" width=1240 height=595 alt="VAP matches visual and text tokens in both directions, trains with a contrastive alignment loss, and uses a shallow translation module for auxiliary sentence supervision." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/scalable-sign-language-translation/vap-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -287,7 +287,7 @@ For full translation training, using the pseudo glosses as CTC targets and initi
 
 <figure class="research-figure" data-figure-title="MonoCL framework" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/scalable-sign-language-translation/monocl-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the MonoCL framework">
-    <img src="{{ '/images/posts/scalable-sign-language-translation/monocl-framework.webp' | relative_url }}" width="2600" height="1229" alt="Three panels show how MonoCL selects and filters candidate words, refines their alignment with the video, and uses the refined pseudo glosses and facial cues to pre-train the visual encoder before translation fine-tuning." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/scalable-sign-language-translation/monocl-framework" width=1240 height=586 alt="Three panels show how MonoCL selects and filters candidate words, refines their alignment with the video, and uses the refined pseudo glosses and facial cues to pre-train the visual encoder before translation fine-tuning." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/scalable-sign-language-translation/monocl-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -349,10 +349,7 @@ To study this variation at scale, we built **CSL-Atlas** from nine television pr
 
 <figure class="research-figure" data-figure-title="Pro-SLP framework" data-figure-source-label="View PDF">
   <a href="{{ '/images/posts/scalable-sign-language-translation/pro-slp-framework-en.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the Pro-SLP framework">
-    <picture>
-      <source media="(max-width: 600px)" srcset="{{ '/images/posts/scalable-sign-language-translation/pro-slp-framework-en-mobile.webp' | relative_url }}" width="912" height="2744">
-      <img src="{{ '/images/posts/scalable-sign-language-translation/pro-slp-framework-en.webp' | relative_url }}" width="2312" height="1224" alt="The student matches predictions for global, face, hand, and body sequences to the teacher’s prediction for the full skeleton. The teacher initializes the second stage. A video router weights low-rank experts whose outputs are added to a shared feed-forward branch. The resulting visual tokens support bidirectional text alignment and sentence prediction." loading="lazy" decoding="async">
-    </picture>
+    {% include research-figure-image.html base="/images/posts/scalable-sign-language-translation/pro-slp-framework-en" width=1240 height=656 mobile_width=912 mobile_height=2744 alt="The student matches predictions for global, face, hand, and body sequences to the teacher’s prediction for the full skeleton. The teacher initializes the second stage. A video router weights low-rank experts whose outputs are added to a shared feed-forward branch. The resulting visual tokens support bidirectional text alignment and sentence prediction." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/scalable-sign-language-translation/pro-slp-framework-en.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -423,7 +420,7 @@ SignScout gathers scene evidence from speech transcripts, on-screen text, sample
 <figure class="research-figure" data-figure-title="SignScout framework" data-figure-source-label="View PDF">
   <h3 class="research-figure__title">SignScout framework</h3>
   <a href="{{ '/images/posts/scalable-sign-language-translation/signscout-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the SignScout framework">
-    <img src="{{ '/images/posts/scalable-sign-language-translation/signscout-framework.webp' | relative_url }}" width="2181" height="2600" alt="SignScout partitions a long video into scene windows, routes clear scenes to the Structured Decision Policy and ambiguous scenes to the Agentic Planning Policy, and produces an annotation identifying the signer, associated text, and signing interval." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/scalable-sign-language-translation/signscout-framework" width=800 height=954 alt="SignScout partitions a long video into scene windows, routes clear scenes to the Structured Decision Policy and ambiguous scenes to the Agentic Planning Policy, and produces an annotation identifying the signer, associated text, and signing interval." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/scalable-sign-language-translation/signscout-framework.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
@@ -434,7 +431,7 @@ SignScout gathers scene evidence from speech transcripts, on-screen text, sample
 <figure class="research-figure" data-figure-title="Five interaction levels in InterASL" data-figure-source-label="View PDF">
   <h3 class="research-figure__title">Five interaction levels</h3>
   <a href="{{ '/images/posts/scalable-sign-language-translation/signscout-interaction-levels-rows.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the five interaction levels in InterASL">
-    <img src="{{ '/images/posts/scalable-sign-language-translation/signscout-interaction-levels-rows.webp' | relative_url }}" width="1800" height="2235" alt="The five InterASL levels are segmented demonstration (F1), continuous discourse (F2), sequential presentations (F3), turn-taking interaction (F4), and coordinated signing (F5). Example frames and timelines show signer identity and active signing spans." loading="lazy" decoding="async">
+    {% include research-figure-image.html base="/images/posts/scalable-sign-language-translation/signscout-interaction-levels-rows" width=800 height=993 alt="The five InterASL levels are segmented demonstration (F1), continuous discourse (F2), sequential presentations (F3), turn-taking interaction (F4), and coordinated signing (F5). Example frames and timelines show signer identity and active signing spans." %}
   </a>
   <div class="research-figure__actions">
     <a href="{{ '/images/posts/scalable-sign-language-translation/signscout-interaction-levels-rows.pdf' | relative_url }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
