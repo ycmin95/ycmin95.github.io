@@ -1,0 +1,24 @@
+{% assign animation_width = include.width | default: 1200 -%}
+{% assign animation_height = include.height | default: 800 -%}
+{% assign still_height = include.still_height | default: animation_height -%}
+{% assign mobile_still_height = include.mobile_still_height | default: include.mobile_height -%}
+{% assign source_ext = 'mp4' -%}
+{% if include.static_link %}{% assign source_ext = include.still %}{% endif -%}
+<a href="{{ include.base }}.{{ source_ext }}" data-figure-open aria-haspopup="dialog" aria-label="{{ include.label | escape }}">
+  <span class="research-animation">
+    <picture>
+      {% if include.mobile_height -%}
+      <source media="screen and (max-width: 600px) and (scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="{{ include.base }}-mobile-opening.webp" width="640" height="{{ include.mobile_height }}" data-animation-poster>
+      <source media="screen and (max-width: 600px)" srcset="{{ include.base }}-mobile.{{ include.still }}" width="640" height="{{ mobile_still_height }}" data-mobile-still>
+      {% endif -%}
+      <source media="screen and (scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset="{{ include.base }}-opening.webp" width="{{ animation_width }}" height="{{ animation_height }}" data-animation-poster>
+      <img src="{{ include.base }}.{{ include.still }}" width="{{ animation_width }}" height="{{ still_height }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+    </picture>
+    <video muted playsinline loop preload="none" aria-hidden="true" data-src="{{ include.base }}.mp4"{% if include.mobile_height %} data-mobile-src="{{ include.base }}-mobile.mp4"{% endif %}></video>
+  </span>
+</a>
+<div class="research-figure__actions">
+  <button type="button" data-animation-toggle hidden>Pause animation</button>
+  <a href="{{ include.base }}.{{ source_ext }}" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
+  {% if include.file_link %}<a href="{{ include.base }}.mp4" target="_blank" rel="noopener">Open video</a>{% endif %}
+</div>

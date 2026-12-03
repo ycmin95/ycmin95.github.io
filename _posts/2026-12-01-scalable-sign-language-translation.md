@@ -45,12 +45,7 @@ research_sections:
 
 {% assign opener_figure = '/images/posts/scalable-sign-language-translation/sign-language-understanding-en' | relative_url %}
 <figure class="research-figure" data-figure-title="Sign language understanding in the wild" data-figure-source-label="Open animation">
-  <a href="{{ opener_figure }}.webp" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the sign language understanding example">
-    {% include research-opener-picture.html base=opener_figure still="png" mobile_height="1528" alt="A restaurant conversation illustrates fine-grained hand motion, facial cues, rapid changes across successive frames, and different camera viewpoints." %}
-  </a>
-  <div class="research-figure__actions">
-    <a href="{{ opener_figure }}.webp" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
-  </div>
+  {% include research-animation.html base=opener_figure still="png" mobile_height="1528" label="Enlarge the sign language understanding example" alt="A restaurant conversation illustrates fine-grained hand motion, facial cues, rapid changes across successive frames, and different camera viewpoints." %}
   <figcaption>Hand motion and facial cues convey meaning across time and viewpoints.</figcaption>
 </figure>
 

@@ -45,12 +45,7 @@ research_sections:
 
 {% assign opener_figure = '/images/posts/sign-language-interaction-and-generation/mother-father-from-video-to-avatar' | relative_url %}
 <figure class="research-figure" id="thumb-contact-example" data-figure-title="Where does the thumb land?" data-figure-source-label="Open animation">
-  <a href="{{ opener_figure }}.webp" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the thumb contact comparison">
-    {% include research-opener-picture.html base=opener_figure still="png" mobile_height="535" mobile_still_height="1378" alt="Two ASL signers bring the thumb to the chin for mother and to the forehead for father. The Signocchio panel shows the thumb in orange. At each pause, the source frame stays still as the virtual camera moves around the reconstructed hand and face, then returns to the front." %}
-  </a>
-  <div class="research-figure__actions">
-    <a href="{{ opener_figure }}.webp" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
-  </div>
+  {% include research-animation.html base=opener_figure still="png" mobile_height="535" mobile_still_height="1378" label="Enlarge the thumb contact comparison" alt="Two ASL signers bring the thumb to the chin for mother and to the forehead for father. The Signocchio panel shows the thumb in orange. At each pause, the source frame stays still as the virtual camera moves around the reconstructed hand and face, then returns to the front." %}
   <figcaption>The clips come from SignSchool and ASLBricks via <a href="#ref-wlasl">WLASL</a>. The orange thumb marks the point to watch in the SMPL-X reconstruction of the SignSchool signer. When the video pauses, the virtual camera moves 65° around the held pose and returns to the front.</figcaption>
 </figure>
 
@@ -403,18 +398,8 @@ On 600 glosses held out from training, matching the teacher’s features reduces
 **How can we recover a signer’s handshape when fast motion blurs the fingers in both views?** Just as [AffHandGen](#ref-affhandgen) used descriptions of a person’s grip to reconstruct partly hidden hands more accurately, [Signocchio](#ref-signocchio) draws on the surrounding gesture to infer a handshape obscured by motion blur. Its **agent-guided local refinement** starts with a single SMPL-X fit to synchronized front and side videos. When that fit shows the index finger curling during a wrist turn, the agent looks to the clearer frames on either side and, if both show the signer pointing, proposes that the finger stayed extended through the turn. To test this hypothesis, the optimizer refits only the affected finger joints over that interval, and Signocchio checks whether the revised motion agrees with both views without introducing implausible bends, hand intersections, or jitter.
 
 {% assign signocchio_framework = '/images/posts/sign-language-interaction-and-generation/signocchio-framework' | relative_url %}
-<figure class="research-figure" id="signocchio-framework" data-figure-title="Signocchio reconstruction and local refinement" data-figure-source-label="Open animated WebP">
-  <a href="{{ signocchio_framework }}.webp" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the Signocchio framework">
-    <picture data-play-when-visible>
-      <source media="print, (prefers-reduced-motion: reduce)" srcset="{{ signocchio_framework }}.png">
-      <source data-opening-frame media="(scripting: enabled)" srcset="{{ signocchio_framework }}.png">
-      <img src="{{ signocchio_framework }}.webp" width="1487" height="839" alt="Synchronized front and side views guide a 3D fit. Two hand close-ups show the agent’s proposed edits, followed by before-and-after comparisons of the blue index finger and the hand intersection marked in red." loading="lazy" decoding="async">
-    </picture>
-  </a>
-  <div class="research-figure__actions">
-    <a href="{{ signocchio_framework }}.webp" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
-    <a href="{{ signocchio_framework }}.webp" target="_blank" rel="noopener">Open animated WebP</a>
-  </div>
+<figure class="research-figure" id="signocchio-framework" data-figure-title="Signocchio reconstruction and local refinement" data-figure-source-label="Open video">
+  {% include research-animation.html base=signocchio_framework still="png" width="1487" height="839" file_link=true label="Enlarge the Signocchio framework" alt="Synchronized front and side views guide a 3D fit. Two hand close-ups show the agent’s proposed edits, followed by before-and-after comparisons of the blue index finger and the hand intersection marked in red." %}
   <figcaption>Follow the blue index finger through the hand turn, then the red patch where the two hand meshes intersect. The animation shows each proposed edit and replays the fits before and after refinement side by side. <a href="#ref-signocchio">Signocchio</a>.</figcaption>
 </figure>
 
@@ -423,18 +408,8 @@ On 600 glosses held out from training, matching the teacher’s features reduces
 Three clips of the same signer from [NationalCSL-DP](#ref-nationalcsl-dp) show how Signocchio refines two kinds of motion. For **arm movements with a held handshape**, the agent uses clear frames from both views to identify which fingers stay bent or extended. The optimizer favors those bend ranges as the hands move, preserving the cupped shape through the rise and fall in the first clip and keeping both index fingers upright through the rapid exchange in the third. For **transitions between handshapes**, the agent identifies which finger changes position and adjusts its target bend range for each phase. In the middle clip, this lets the refined fit follow the middle finger from extension beside the head to a curl toward the thumb as the hands close.
 
 {% assign signocchio_qualitative = '/images/posts/sign-language-interaction-and-generation/signocchio-qualitative' | relative_url %}
-<figure class="research-figure" id="signocchio-qualitative" data-figure-title="Handshape before and after local refinement" data-figure-source-label="Open animated WebP">
-  <a href="{{ signocchio_qualitative }}.webp" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the Signocchio handshape comparisons">
-    <picture data-play-when-visible>
-      <source media="print, (prefers-reduced-motion: reduce)" srcset="{{ signocchio_qualitative }}.png" width="1360" height="2220">
-      <source data-opening-frame media="(scripting: enabled)" srcset="{{ signocchio_qualitative }}-opening.png" width="1360" height="452">
-      <img src="{{ signocchio_qualitative }}.webp" width="1360" height="452" alt="Three columns labeled Source video, Initial fit (OSX), and Refined fit (Signocchio). The signer alternates two cupped hands, opens and closes the fingers beside the head, then points both index fingers up while the hands rapidly switch height. In each clip the video pauses while both meshes turn." loading="lazy" decoding="async">
-    </picture>
-  </a>
-  <div class="research-figure__actions">
-    <a href="{{ signocchio_qualitative }}.webp" data-figure-open aria-haspopup="dialog">Enlarge figure</a>
-    <a href="{{ signocchio_qualitative }}.webp" target="_blank" rel="noopener">Open animated WebP</a>
-  </div>
+<figure class="research-figure" id="signocchio-qualitative" data-figure-title="Handshape before and after local refinement" data-figure-source-label="Open video">
+  {% include research-animation.html base=signocchio_qualitative still="png" width="1360" height="452" still_height="2220" file_link=true label="Enlarge the Signocchio handshape comparisons" alt="Three columns labeled Source video, Initial fit (OSX), and Refined fit (Signocchio). The signer alternates two cupped hands, opens and closes the fingers beside the head, then points both index fingers up while the hands rapidly switch height. In each clip the video pauses while both meshes turn." %}
   <figcaption>The middle column shows the two-view fit initialized by OSX. The right column shows Signocchio’s local refinement. Both meshes play in sync with the video at 0.4× speed. </figcaption>
 </figure>
 

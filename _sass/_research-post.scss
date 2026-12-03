@@ -371,6 +371,23 @@
     > a { display: block; }
     img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0; box-shadow: none; }
     a:hover img { box-shadow: none; }
+    .research-animation {
+      display: block;
+      position: relative;
+      picture { display: block; }
+      video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media screen and (prefers-reduced-motion: no-preference) {
+        video.has-frame { opacity: 1; }
+      }
+    }
     figcaption { margin: 14px 0 0; font-family: inherit; font-size: 14px; line-height: 1.6; color: var(--research-muted); text-align: left; }
     &__actions {
       display: flex;
@@ -381,6 +398,15 @@
       font-size: 14px;
       line-height: 1.5;
       a { white-space: nowrap; }
+      button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--research-accent);
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+      }
     }
   }
 
@@ -560,7 +586,7 @@
     border-bottom: 1px solid #dfe6ec;
     h2 { margin: 0; font-family: inherit; font-size: 17px; font-weight: 600; line-height: 1.5; }
   }
-  &__actions {
+  &__actions, &__playback {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -583,6 +609,16 @@
     }
     [data-figure-close] span { margin-left: 8px; font-size: 24px; }
   }
+  &__playback {
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 6px 12px;
+    border-top: 1px solid #dfe6ec;
+    &[hidden] { display: none; }
+    button { min-width: 62px; }
+    input { flex: 1; width: 0; min-width: 0; height: 44px; margin: 0; accent-color: #256184; }
+    span { white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
+  }
   &__canvas {
     width: 100%;
     flex: 1;
@@ -590,9 +626,12 @@
     padding: 20px;
     overflow: auto;
     overscroll-behavior: contain;
-    img { display: block; width: 100%; height: 100%; object-fit: contain; max-width: none; margin: 0; }
+    img, video { display: block; width: 100%; height: 100%; object-fit: contain; max-width: none; margin: 0; }
+    [hidden] { display: none; }
   }
-  &.is-zoomed .research-lightbox__canvas img { width: auto; height: auto; max-width: none; min-width: 100%; }
+  &.is-zoomed .research-lightbox__canvas {
+    img, video { width: auto; height: auto; max-width: none; min-width: 100%; }
+  }
 }
 
 @media (max-width: 1050px) {

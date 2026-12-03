@@ -45,6 +45,12 @@ layout: default
   </div>
   <div class="research-lightbox__canvas" tabindex="0" aria-label="Figure view. Scroll to explore when zoomed.">
     <img alt="">
+    <video playsinline muted loop preload="auto" hidden></video>
+  </div>
+  <div class="research-lightbox__playback" role="group" aria-label="Video playback" hidden>
+    <button type="button" data-video-toggle>Play</button>
+    <input type="range" min="0" step="0.1" value="0" aria-label="Video position">
+    <span data-video-time></span>
   </div>
 </dialog>
-<script src="{{ '/assets/js/research-post.js' | relative_url }}?v=20261203-figure-start" defer></script>
+<script src="{{ '/assets/js/research-post.js' | relative_url }}?v=20261203-figure-video" defer></script>
