@@ -2,6 +2,11 @@
 title: "From Sign Articulation to Embodied Interaction"
 description: "Separating sign articulation from viewpoint and appearance, naming the movement in language, generating 3D motion from text, and reconstructing a recorded sign from two camera views."
 permalink: /blog/sign-language-interaction-and-generation/
+share_image:
+  path: /images/posts/sign-language-interaction-and-generation/share-cover.jpg
+  width: 1200
+  height: 627
+  alt: "An ASL signer touches the thumb to the chin for mother. Beside the video, Signocchio shows the same pose from the side, with the thumb in orange."
 blog_order: 2
 tags: [Motion Reconstruction, Generative Augmentation, Motion Generation, Knowledge Distillation]
 human_share: 60

@@ -30,8 +30,19 @@
 {% endif %}
 
 <meta property="og:locale" content="en">
-<meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ site.title }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+{% if page.collection == 'posts' %}
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  {% if page.share_image %}
+    <meta property="og:image" content="{{ page.share_image.path | absolute_url | escape }}">
+    <meta property="og:image:width" content="{{ page.share_image.width }}">
+    <meta property="og:image:height" content="{{ page.share_image.height }}">
+    <meta property="og:image:alt" content="{{ page.share_image.alt | escape }}">
+  {% endif %}
+{% else %}
+  <meta property="og:title" content="{{ site.title | escape }}">
+{% endif %}
 
 {% if seo_url %}
   <link rel="canonical" href="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">

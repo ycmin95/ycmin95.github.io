@@ -2,6 +2,11 @@
 title: "Toward Scalable Sign Language Translation"
 description: "A research path from efficient skeleton modeling to visual-language alignment, progressive pre-training, and evidence-grounded annotation at scale."
 permalink: /blog/scalable-sign-language-translation/
+share_image:
+  path: /images/posts/scalable-sign-language-translation/share-cover.jpg
+  width: 1200
+  height: 627
+  alt: "A signer in a restaurant conversation, alongside close-ups of the handshape and facial landmarks."
 blog_order: 1
 tags: [Efficient Learning, Vision-Language Pre-training, Contrastive Learning, Agentic Annotation]
 human_share: 70

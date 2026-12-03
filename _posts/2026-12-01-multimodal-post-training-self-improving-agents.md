@@ -2,6 +2,11 @@
 title: "Multimodal Post-Training & Self-Improving Agents"
 description: "How visual evidence can improve a model's current answer, shape training feedback, and guide the skills and memories an agent retains."
 permalink: /blog/multimodal-post-training-self-improving-agents/
+share_image:
+  path: /images/posts/multimodal-post-training-self-improving-agents/share-cover.jpg
+  width: 1200
+  height: 627
+  alt: "Two minibar frames show why the agent changes its answer from interior shelf to door rack. The later frame shows the door rail in front of the bottle."
 blog_order: 3
 tags: [Hallucination Mitigation, Reinforcement Learning, Skill Evolution, Agent Memory]
 human_share: 60
