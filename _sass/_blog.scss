@@ -1,0 +1,243 @@
+.blog {
+  width: 100%;
+  overflow-wrap: break-word;
+
+  section + section { margin-top: 2.5em; }
+  h2[id] { scroll-margin-top: 4rem; }
+  h2 i { font-size: .7em; }
+
+  .blog__list-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25em 1em;
+    justify-content: space-between;
+  }
+
+  .blog__list {
+    list-style: none;
+    padding: 0;
+
+    li {
+      display: grid;
+      grid-template-columns: 7em minmax(0, 1fr);
+      align-items: baseline;
+      row-gap: .2em;
+      margin: 0 0 1.25em;
+
+      @media (max-width: 35em) { grid-template-columns: 1fr; }
+    }
+
+    a { font-weight: 600; }
+    p { margin: .25em 0 0; }
+  }
+
+  .blog__list--credits {
+    --credit-column: calc(2rem + 8px);
+    @media (pointer: coarse) { --credit-column: 52px; }
+    li { grid-template-columns: 7em var(--credit-column) minmax(0, 1fr); }
+    .writing-credit { grid-column: 2; grid-row: 1; align-self: start; }
+    .blog__entry { grid-column: 3; }
+
+    @media (max-width: 35em) {
+      li { grid-template-columns: var(--credit-column) minmax(0, 1fr); }
+      time, .blog__entry { grid-column: 2; }
+      .writing-credit { grid-column: 1; grid-row: 2; }
+    }
+  }
+
+  time, .blog__empty { color: $dark-gray; }
+  time { font-variant-numeric: tabular-nums; font-size: .88em; white-space: nowrap; }
+  .blog__date {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25em .5em;
+    margin: -.25em 0 1.5em;
+  }
+  .blog__credit-note { color: $dark-gray; font-size: .88em; }
+}
+
+.blog--post {
+  margin-top: 1.5em;
+
+  > p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+}
+
+.blog__pin {
+  display: inline-block;
+  margin-right: .5em;
+  color: $dark-gray;
+  font-size: .8rem;
+  font-weight: bold;
+  i { margin-right: .15em; }
+}
+
+.guide-topics {
+  padding-left: 1.3em;
+  li { margin-bottom: 1em; }
+}
+
+.blog-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1em .85em;
+  margin-top: .3rem;
+  font-size: .84rem;
+  color: #566371;
+  a { font-weight: normal; text-underline-offset: .2em; }
+}
+
+.blog--post > .blog-tags { margin: -.9rem 0 1.5rem; }
+.blog--tags {
+  margin-top: 1.5rem;
+  .tag-posts { list-style: none; padding: 0; }
+  .tag-posts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; }
+  .tag-group { scroll-margin-top: 4rem; }
+  &:has(.tag-group:target) .tag-group:not(:target) { display: none; }
+}
+
+.writing-credit-key {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  color: $dark-gray;
+  font-size: .8rem;
+
+  .writing-moon { width: 12px; height: 12px; }
+  .writing-moon--shadow { --moon-y: 100%; }
+  i + i { margin-left: .5em; }
+}
+
+// The shadow grows with the Agent share; the bright area represents the Author.
+.writing-moon {
+  display: inline-block;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background-image: url("../../images/writing-moon.webp");
+  background-size: 1000% 1100%;
+  background-position: var(--moon-x, 0%) var(--moon-y, 0%);
+  background-repeat: no-repeat;
+
+  // Let the original full-moon photograph show through the simulated shadow.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: inherit;
+    background-position: 0 0;
+    mix-blend-mode: lighten;
+    opacity: .28;
+  }
+}
+
+.writing-credit {
+  display: inline-flex;
+  position: relative;
+  width: max-content;
+  button {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    min-height: 1.5rem;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    @media (pointer: coarse) { width: 44px; min-height: 44px; }
+    &:hover, &:focus-visible { background: #f4f1ee; }
+  }
+}
+
+.writing-credit__value {
+  position: absolute;
+  inset: auto;
+  margin: .2em 0 0;
+  padding: .45em .8em .45em .45em;
+  border: 0;
+  border-radius: 4px;
+  background: #302c30;
+  color: #fff;
+  font: .85rem/1.5 $sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  @supports (position-area: bottom) {
+    position-area: bottom span-right;
+    justify-self: start;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+.writing-credit__detail {
+  display: inline-flex;
+  align-items: center;
+  gap: .65em;
+  vertical-align: middle;
+  .writing-moon { width: 46px; height: 46px; }
+}
+
+// Pass the modern feature query through the site's Ruby Sass compiler.
+@supports #{'not selector(:popover-open)'} {
+  .writing-credit__value { display: none; top: 100%; left: 0; z-index: 1; }
+  .writing-credit:focus-within .writing-credit__value { display: block; }
+}
+
+.blog--post {
+  .research-figure {
+    display: block;
+    margin: 1.75em 0;
+    padding: 1em;
+    border: 1px solid $border-color;
+    border-radius: 4px;
+    background: #fff;
+
+    a { display: block; }
+    img { display: block; width: 100%; height: auto; margin: 0; }
+    figcaption {
+      margin: 1em 0 0;
+      color: #566371;
+      font-size: .85rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+
+    @media (max-width: 35em) { padding: .5em; }
+  }
+
+  .research-figure--portrait {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .research-table {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1em 0 .5em;
+    table { margin: 0; font-size: .88rem; }
+    th, td { padding: .65em .8em; }
+  }
+
+  .research-source {
+    color: #566371;
+    font-size: .82rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .research-references {
+    padding-left: 1.4em;
+    font-size: .9rem;
+    li { margin-bottom: 1em; scroll-margin-top: 4rem; }
+  }
+}

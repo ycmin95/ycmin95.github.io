@@ -60,10 +60,53 @@ Some examples:
 
 1. Clone your REPO to local using `git clone`.
 1. Install Jekyll building environment, including `Ruby`, `RubyGems`, `GCC` and `Make` following [the installation guide](https://jekyllrb.com/docs/installation/#requirements).
-1. Run `bash run_server.sh` to start Jekyll livereload server.
-1. Open http://127.0.0.1:4000 in your browser.
-1. If you change the source code of the website, the livereload server will automatically refresh.
+1. Install the locked Bundler version with `gem install bundler -v 2.2.19 --user-install --no-document`.
+1. Install the Ruby dependencies into the local project directory with `bundle config set --local path vendor/bundle && bundle install`.
+1. Run `./run_server.sh` to start the local Jekyll server with LiveReload.
+1. Open the local address printed by Jekyll in your browser.
+1. If you change the source code of the website, the browser will automatically refresh.
 1. When you finish the modification of your homepage, `commit` your changings and `push` to your remote REPO using `git` command.
+
+## Blog
+
+Write blog titles, descriptions, tags, and article text in English. On the Blog page at `/blog/`, each section lists pinned posts first, followed by the other posts newest first. Set `pinned: true` in a post’s front matter to pin it within its section. Create a Markdown file named
+`YYYY-MM-DD-slug.md` in one of these directories:
+
+| Directory | Visible on | Publishing |
+| --- | --- | --- |
+| `_posts/` | Local site and GitHub Pages | Commit and push the post along with any public assets. |
+| `_private_posts/` | Local site only | Git ignores this directory. Only the local server loads this collection. |
+
+Start each file with a title, then write the body in Markdown:
+
+```markdown
+---
+title: "Reading notes"
+tags: [AI Infra, Model Serving]
+---
+
+The first paragraph goes here.
+```
+
+Set a public post’s topics in its `tags` field. The tag directory at
+`/blog/tags/` groups public posts by those tags. Public posts without tags
+still appear in the chronological list.
+
+To show the writing split beside a post title, add `human_share: 70` to its
+front matter. Use a whole number from 0 to 100 for your share. The shadowed
+area represents your contribution and the illuminated area represents the agent's.
+Select the moon to see the exact percentages. An optional `credit_note` adds a
+short explanation beside the article date.
+
+The moon texture uses Jordan Cochran’s photograph of the March 14, 2025 lunar
+eclipse at NASA Glenn Research Center. The icon crops the lunar disk and simulates
+its illumination for each writing split. [NASA photograph, GRC-2025-C-01613](https://images.nasa.gov/details/GRC-2025-C-01613)
+
+Use `./run_server.sh` to preview the blog. The script loads the optional
+`_config.local.yml` when present. Private notes and their supporting data
+belong in `_private_posts/` and `_data/private/`, respectively.
+Run `bundle exec jekyll build` to generate the public site in `_site/`.
+The local build uses `.local-site/`.
 
 # Acknowledges
 

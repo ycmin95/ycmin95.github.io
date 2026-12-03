@@ -3,13 +3,17 @@ layout: compress
 ---
 
 <!doctype html>
+{% assign private_view = false %}
+{% if page.collection == 'private_posts' or page.blog_index and site.private_posts %}
+  {% assign private_view = true %}
+{% endif %}
 <html lang="en" class="no-js">
   <head>
     {% include head.html %}
     {% include head/custom.html %}
   </head>
 
-  <body>
+  <body{% if page.body_class %} class="{{ page.body_class | escape }}"{% endif %}>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}

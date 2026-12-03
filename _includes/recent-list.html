@@ -1,0 +1,20 @@
+{% assign visible_count = 5 %}
+{% assign extra = include.extra | strip %}
+<ul class="recent-list">
+{% for entry in include.items limit:visible_count %}
+  <li>{{ entry | markdownify }}</li>
+{% endfor %}
+</ul>
+{% if include.items.size > visible_count or extra != empty %}
+<details class="more-entries">
+  <summary><span class="show-more">Show more {{ include.label }}</span><span class="show-less">Show less</span></summary>
+  {% if include.items.size > visible_count %}
+  <ul class="recent-list">
+    {% for entry in include.items offset:visible_count %}
+    <li>{{ entry | markdownify }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {{ extra }}
+</details>
+{% endif %}

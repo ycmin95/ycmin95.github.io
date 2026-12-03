@@ -1,0 +1,17 @@
+<section class="research-previews" id="research-highlights" aria-labelledby="research-highlights-title">
+  <header class="research-previews__header">
+    <h2 id="research-highlights-title">Research Highlights</h2>
+    <button type="button" data-toggle-previews hidden>Pause previews</button>
+  </header>
+  <div class="research-previews__grid">
+    {% for preview in page.research_previews %}
+      {% assign post = site.posts | where: 'url', preview.url | first %}
+      {% assign media = '/images/research-previews/' | append: preview.media | relative_url %}
+      <a class="research-previews__item" href="{{ post.url | relative_url }}" title="{{ post.title | escape }}">
+        <video muted playsinline preload="none" poster="{{ media }}.webp" data-src="{{ media }}.mp4" aria-hidden="true"></video>
+        <span class="research-previews__caption">{{ preview.label | escape }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+<script defer src="{{ '/assets/js/research-previews.js' | relative_url }}"></script>

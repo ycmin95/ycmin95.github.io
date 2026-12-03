@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<div class="blog blog--post">
+  {% if page.parent_url %}
+    <a href="{{ page.parent_url | relative_url }}">← {{ page.parent_title | default: 'Overview' | escape }}</a>
+  {% elsif page.collection == 'private_posts' %}
+    <a href="{{ '/blog/#private' | relative_url }}">← Private posts</a>
+  {% else %}
+    <a href="{{ '/blog/' | relative_url }}">← Blog</a>
+  {% endif %}
+  <h1>{{ page.title | escape }}</h1>
+  <div class="blog__date">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>
+    {% include writing-credit.html post=page %}
+    {% if page.credit_note %}<span class="blog__credit-note">{{ page.credit_note | escape }}</span>{% endif %}
+  </div>
+  {% if page.collection == 'posts' %}{% include blog-tags.html tags=page.tags %}{% endif %}
+  {{ content }}
+</div>

@@ -1,0 +1,17 @@
+{% assign human = include.post.human_share %}
+{% assign shares = (0..100) %}
+{% if shares contains human %}
+  {% assign agent = 100 | minus: human %}
+  {% assign column = agent | modulo: 10 %}
+  {% assign row = agent | divided_by: 10 %}
+  {% capture ratio %}Author {{ human }}% · Agent {{ agent }}%{% endcapture %}
+  {% capture popup_id %}credit-{{ include.post.collection }}-{{ include.index | default: 'post' }}{% endcapture %}
+  <span class="writing-credit" style="--moon-x: {{ column | times: 100.0 | divided_by: 9 }}%; --moon-y: {{ row | times: 10 }}%">
+    <button type="button" popovertarget="{{ popup_id }}" aria-label="Writing contributions: {{ ratio }}" title="{{ ratio }}">
+      <span class="writing-moon" aria-hidden="true"></span>
+    </button>
+    <span class="writing-credit__value" id="{{ popup_id }}" popover>
+      <span class="writing-credit__detail"><span class="writing-moon" aria-hidden="true"></span>{{ ratio }}</span>
+    </span>
+  </span>
+{% endif %}

@@ -18,7 +18,6 @@ gem "github-pages", group: :jekyll_plugins
 # gem "jekyll"
 
 gem "wdm", "~> 0.1.0" if Gem.win_platform?
-gem "liquid", ">4.0.3"
 # gem "jekyll-paginate"
 # gem "jekyll-gist"
 # gem "jekyll-redirect-from"

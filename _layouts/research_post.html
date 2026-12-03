@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<div class="research-post">
+  <header class="research-post__header">
+    <a class="research-post__back" href="{{ '/blog/' | relative_url }}">Back to blog</a>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.subtitle %}<p class="research-post__deck">{{ page.subtitle | escape }}</p>{% endif %}
+    <div class="research-post__meta">
+      <a href="{{ '/' | relative_url }}">{{ site.author.name | escape }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+      <span>{{ content | strip_html | number_of_words | divided_by: 220 | plus: 1 }} min read</span>
+      {% include writing-credit.html post=page %}
+    </div>
+    {% include blog-tags.html tags=page.tags %}
+  </header>
+
+  <div class="research-post__layout">
+    <aside class="research-post__sidebar">
+      <nav class="research-post__toc" aria-label="Article sections">
+        <p class="research-post__eyebrow">On this page</p>
+        {% include research-toc.html %}
+      </nav>
+    </aside>
+
+    <details class="research-post__mobile-toc">
+      <summary>On this page <span>{{ page.research_count_label | default: '5 studies' }}</span></summary>
+      <nav aria-label="Article sections on mobile">{% include research-toc.html %}</nav>
+    </details>
+
+    <div class="research-post__content">
+      {{ content }}
+    </div>
+  </div>
+</div>
+
+<dialog class="research-lightbox" aria-labelledby="research-lightbox-title">
+  <div class="research-lightbox__header">
+    <h2 id="research-lightbox-title">Paper figure</h2>
+    <div class="research-lightbox__actions">
+      <button type="button" data-figure-zoom aria-pressed="false">Zoom in</button>
+      <a data-figure-pdf target="_blank" rel="noopener">Original PDF</a>
+      <button type="button" data-figure-close aria-label="Close figure">Close <span aria-hidden="true">×</span></button>
+    </div>
+  </div>
+  <div class="research-lightbox__canvas" tabindex="0" aria-label="Figure view. Scroll to explore when zoomed.">
+    <img alt="">
+  </div>
+</dialog>
+<script src="{{ '/assets/js/research-post.js' | relative_url }}?v=20261203-figure-start" defer></script>

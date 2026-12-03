@@ -1,0 +1,5 @@
+<ol class="research-toc-list">
+  {% for item in page.research_sections %}
+  <li><a href="#{{ item.id }}" data-research-section="{{ item.id }}"><span class="research-toc-list__number" aria-hidden="true">[{% if forloop.index0 < 10 %}0{% endif %}{{ forloop.index0 }}]</span><span class="research-toc-list__heading">{{ item.title }}</span>{% if item.detail %}<small>{{ item.detail }}</small>{% endif %}</a></li>
+  {% endfor %}
+</ol>

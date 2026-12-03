@@ -1,0 +1,39 @@
+{% assign shares = (0..100) %}
+{% assign has_credit = false %}
+{% for post in include.posts %}
+  {% if shares contains post.human_share %}
+    {% assign has_credit = true %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<div class="blog__list-heading">
+  <h2 id="{{ include.section }}">{% if include.section == 'private' %}<i class="fas fa-lock" aria-hidden="true"></i> {% endif %}{{ include.heading }}</h2>
+  {% if has_credit %}
+    <span class="writing-credit-key" aria-label="Writing contributions: light shows the author’s share, shadow shows the agent’s share"><i class="writing-moon" aria-hidden="true"></i>Author <i class="writing-moon writing-moon--shadow" aria-hidden="true"></i>Agent</span>
+  {% endif %}
+</div>
+{% if include.posts.size > 0 %}
+<ul class="blog__list{% if has_credit %} blog__list--credits{% endif %}">
+  {% assign pinned = include.posts | where_exp: "post", "post.pinned == true" %}
+  {% assign regular = include.posts | where_exp: "post", "post.pinned != true" %}
+  {% assign ordered_posts = pinned | concat: regular %}
+  {% for post in ordered_posts %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
+    {% if has_credit %}{% include writing-credit.html post=post index=forloop.index %}{% endif %}
+    <div class="blog__entry">
+      {% if post.pinned == true %}
+        <span class="blog__pin"><i class="fas fa-thumbtack" aria-hidden="true"></i> Pinned</span>
+      {% endif %}
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      {% if post.description %}<p>{{ post.description | escape }}</p>{% endif %}
+      {% if include.section == 'public' %}{% include blog-tags.html tags=post.tags %}{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% elsif include.section == 'private' %}
+  <p class="blog__empty">Add a Markdown file to <code>_private_posts/</code> to start a private post.</p>
+{% else %}
+  <p class="blog__empty">No public posts yet.</p>
+{% endif %}

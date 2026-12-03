@@ -1,0 +1,24 @@
+---
+title: Blog
+description: Research notes on industrial AI systems, recent models, papers, and engineering talks.
+permalink: /blog/
+blog_index: true
+---
+<div class="blog">
+  <h1>Blog</h1>
+  <section aria-labelledby="public">
+    {% assign public_posts = "" | split: "" %}
+    {% assign date_groups = site.posts | group_by: "date" %}
+    {% for group in date_groups %}
+      {% assign posts = group.items | sort: "blog_order", "last" %}
+      {% assign public_posts = public_posts | concat: posts %}
+    {% endfor %}
+    {% include blog-list.html section="public" heading="Public posts" posts=public_posts %}
+  </section>
+  {% if site.private_posts %}
+  <section aria-labelledby="private">
+    {% assign notes = site.private_posts | where_exp: "post", "post.unlisted != true" | sort: 'date' | reverse %}
+    {% include blog-list.html section="private" heading="Private posts" posts=notes %}
+  </section>
+  {% endif %}
+</div>

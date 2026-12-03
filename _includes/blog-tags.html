@@ -1,0 +1,11 @@
+{% if include.tags and include.tags.size > 0 %}
+<span class="blog-tags">
+  {% for tag in include.tags %}
+    {% if site.tags[tag] %}
+      <a href="{{ '/blog/tags/' | relative_url }}#tag-{{ tag | slugify | uri_escape }}">#{{ tag | escape }}</a>
+    {% else %}
+      <span>#{{ tag | escape }}</span>
+    {% endif %}
+  {% endfor %}
+</span>
+{% endif %}

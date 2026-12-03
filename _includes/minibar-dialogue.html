@@ -1,0 +1,6 @@
+{% assign minibar_figure = '/images/posts/multimodal-post-training-self-improving-agents/minibar-skill-and-memory' | relative_url %}
+<figure id="minibar-example" class="research-figure" data-figure-title="Where is the gold-foil bottle?" data-figure-source-label="Open static figure">
+  <a href="{{ minibar_figure }}.svg" data-figure-open aria-haspopup="dialog" aria-label="Enlarge the minibar memory example">
+    {% include research-opener-picture.html base=minibar_figure still="svg" mobile_height="1080" hold_opening=true alt="The model incorrectly answers “On an interior shelf.” A label points to the shelf visible at 04:15. The bottle is outside that frame. A memory maintenance skill replays the clip. At 04:19 the door rail is visible in front of the gold-foil bottle. The skill corrects the scene memory to “door rack,” which the same model recalls on the next turn." %}
+  </a>
+</figure>

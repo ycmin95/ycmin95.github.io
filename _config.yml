@@ -9,6 +9,8 @@
 title                    : "Yuecong Min"
 description              : "Deep Learning, Deeper Thinking."
 repository               : "ycmin95/ycmin95.github.io"
+url                      : "https://ycmin95.github.io"
+baseurl                  : ""
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -80,6 +82,7 @@ exclude:
   - Gruntfile.js
   - LICENSE
   - README
+  - run_server.sh
   - Rakefile
   - assets/js/_main.js
   - assets/js/plugins
@@ -117,6 +120,11 @@ kramdown:
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
 
+# Blog posts
+collections:
+  posts:
+    permalink: /blog/:year/:month/:day/:title/
+
 # Defaults
 defaults:
   # _pages
@@ -126,6 +134,19 @@ defaults:
     values:
       layout: default
       author_profile: true
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: blog_post
+      author_profile: true
+  - scope:
+      path: ""
+      type: private_posts
+    values:
+      layout: blog_post
+      author_profile: true
+      sitemap: false
 
 
 # Sass/SCSS

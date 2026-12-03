@@ -1,3 +1,13 @@
 _site/
+.local-site/
+/.sass-cache/
+/.jekyll-cache/
+/.jekyll-metadata
+/_local_archive/
+/_config.local.yml
+/_private_posts/
+/_data/private/
+vendor/bundle/
+.bundle/
 push.sh
 .DS_Store

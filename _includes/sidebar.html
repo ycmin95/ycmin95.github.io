@@ -10,7 +10,9 @@
   {% if s.text %}{{ s.text | markdownify }}{% endif %}
   {% endfor %}
   {% endif %}
+  {% unless private_view %}
   <script id="mmvst_globe"
     src="https://mapmyvisitors.com/globe.js?d=gw7Dz0-GY7GJaFUY93bf23cMD-pAxmU3py8pGqmb_JQ"></script>
+  {% endunless %}
 </div>
 {% endif %}
